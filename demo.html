@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>職涯地圖探索 - 海洋與小島展示版</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-363E7F2VPB"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-363E7F2VPB');
+    </script>
+    <style>
+        .img-crop-container {
+            display: block;
+            width: 100%;
+            /* Clip the bottom soil base of the floating island to match the flat water perspective */
+            clip-path: inset(0 0 16% 0);
+        }
+        .img-crop-container.tall-base {
+            /* v2_b5_t.png has a taller soil base, so crop 24% */
+            clip-path: inset(0 0 24% 0);
+        }
+        .blended-img {
+            /* Restore blended-img default style inside the container, removing direct clip */
+            clip-path: none !important;
+        }
+        .label-tag {
+            /* Pull the label tag up to match the new bottom edge */
+            margin-top: -30px !important;
+        }
+        .building-entity:last-of-type .label-tag {
+            /* Specially pull the last label (社群傳送門) up further due to the larger crop */
+            margin-top: -45px !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Intro Overlay -->
+        <div id="intro-overlay" class="intro-overlay">
+            <div class="intro-content">
+                <h1 class="intro-title">從穩固的城市基石，到細膩的人本守護。</h1>
+                <p class="intro-subtitle">自 1954 年築起第一道堅韌牆面起，嘉新不斷跨越產業邊界。<br>
+                    我們將水泥的嚴謹轉化為旅宿的精緻，將建築的安定延伸至健康照護的專業。</p>
+                <p class="intro-conclusion">在多元事業的拼圖中，我們持續定義 Quality of Life 的真實模樣——<br>為人們築起一個健康且永續發展的未來。</p>
+                <button class="intro-enter-btn" onclick="closeIntro()">進入地圖探索 ▶</button>
+            </div>
+        </div>
+
+        <!-- Map View -->
+        <div id="map-view" class="view active">
+            <div class="map-container">
+                <div class="base-map">
+                    <!-- Base Map Background (Isometric Park version) -->
+                    <img src="assets/調色背景.jpg" class="map-bg" alt="Career Map Landscape">
+
+                    <div class="building-entity" style="top: 52%; left: 19%; width: 19%;"
+                        onclick="navigateTo('culture')">
+                        <div class="img-crop-container">
+                            <img src="assets/v2_b1_t.png" alt="企業大樓" class="blended-img" />
+                        </div>
+                        <div class="label-tag">🏢 企業故事長廊</div>
+                    </div>
+
+                    <div class="building-entity" style="top: 23%; left: 16%; width: 19%;" onclick="navigateTo('quiz')">
+                        <div class="img-crop-container">
+                            <img src="assets/v2_b2_t.png" alt="咖啡廳" class="blended-img" />
+                        </div>
+                        <div class="label-tag">☕ 職缺測驗咖啡廳</div>
+                    </div>
+
+                    <div class="building-entity" style="top: 20%; left: 42%; width: 16%;" onclick="navigateTo('story')">
+                        <div class="img-crop-container">
+                            <img src="assets/v2_b3_t.png" alt="展演場所" class="blended-img" />
+                        </div>
+                        <div class="label-tag">🎪 嘉人視角專區</div>
+                    </div>
+
+                    <div class="building-entity" style="top: 21%; left: 68%; width: 18%;" onclick="navigateTo('units')">
+                        <div class="img-crop-container">
+                            <img src="assets/v2_b4_t.png" alt="遊樂園" class="blended-img" />
+                        </div>
+                        <div class="label-tag">🎡 嘉新永續方舟</div>
+                    </div>
+
+                    <div class="building-entity" style="top: 70%; left: 48%; width: 25%;"
+                        onclick="navigateTo('benefits')">
+                        <div class="img-crop-container tall-base">
+                            <img src="assets/v2_b5_t.png" alt="溫馨住家" class="blended-img" />
+                        </div>
+                        <div class="label-tag">🏡 社群傳送門 </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Views -->
+        <div id="content-view" class="view hidden">
+            <header class="content-header">
+                <button class="back-btn" onclick="navigateTo('map')">← 返回地圖</button>
+                <h1 id="content-title">功能名稱</h1>
+            </header>
+            <main id="content-body" class="content-body">
+                <!-- Content injected via JS -->
+            </main>
+        </div>
+    </div>
+
+    <script src="quizData.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
